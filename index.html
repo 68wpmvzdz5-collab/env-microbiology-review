@@ -251,89 +251,22 @@ footer {
   *, *::before, *::after { transition: none !important; }
 }
 
-.wm-layer {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  user-select: none;
-  z-index: 45;
-  opacity: 0.05;
-  background-repeat: repeat;
-  background-size: 260px 180px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='180' viewBox='0 0 260 180'%3E%3Ctext x='24' y='72' transform='rotate(-22 24 72)' font-family='system-ui,-apple-system,Segoe UI,sans-serif' font-size='20' font-weight='700' letter-spacing='2' fill='%23146C4B'%3EArtapple%3C/text%3E%3Ctext x='148' y='152' transform='rotate(-22 148 152)' font-family='system-ui,-apple-system,Segoe UI,sans-serif' font-size='16' font-weight='600' letter-spacing='1.5' fill='%23146C4B'%3EArtapple%3C/text%3E%3C/svg%3E");
-}
-[data-theme="dark"] .wm-layer {
-  opacity: 0.06;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='180' viewBox='0 0 260 180'%3E%3Ctext x='24' y='72' transform='rotate(-22 24 72)' font-family='system-ui,-apple-system,Segoe UI,sans-serif' font-size='20' font-weight='700' letter-spacing='2' fill='%2334D399'%3EArtapple%3C/text%3E%3Ctext x='148' y='152' transform='rotate(-22 148 152)' font-family='system-ui,-apple-system,Segoe UI,sans-serif' font-size='16' font-weight='600' letter-spacing='1.5' fill='%2334D399'%3EArtapple%3C/text%3E%3C/svg%3E");
-}
-.page-foot {
-  margin-top: 28px;
-  padding: 14px 16px;
-  border-top: 1px solid var(--border);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  flex-wrap: wrap;
-  font-size: 13px;
-  color: var(--ink-2);
-}
-.foot-star {
+.btn-star {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 4px 11px;
-  border-radius: 99px;
-  text-decoration: none;
-  font-size: 12.5px;
-  font-weight: 700;
-  color: #9A5B06;
-  background: #FEF7E5;
-  border: 1px solid #E5C169;
-  transition: background .15s, color .15s, border-color .15s;
-}
-[data-theme="dark"] .foot-star {
-  color: #FBBF24;
-  background: #2B2210;
-  border-color: #785A18;
-}
-.foot-star:hover {
-  background: #F59E0B;
-  color: #FFFFFF;
-  border-color: #F59E0B;
-}
-[data-theme="dark"] .foot-star:hover { color: #1F1502; }
-.side-star {
-  margin-top: 16px;
-  display: flex;
-  align-items: center;
   justify-content: center;
-  gap: 7px;
-  padding: 9px 10px;
-  border-radius: 10px;
-  text-decoration: none;
-  font-size: 12.5px;
-  font-weight: 700;
-  color: #9A5B06;
-  background: #FEF7E5;
+  gap: 5px;
+  height: 36px;
+  padding: 0 11px;
+  border-radius: 9px;
   border: 1px solid #E5C169;
-  transition: background .15s, color .15s, border-color .15s;
-}
-[data-theme="dark"] .side-star {
-  color: #FBBF24;
-  background: #2B2210;
-  border-color: #785A18;
-}
-.side-star:hover {
-  background: #F59E0B;
-  color: #FFFFFF;
-  border-color: #F59E0B;
-}
-[data-theme="dark"] .side-star:hover { color: #1F1502; }
-.btn-star {
   color: #9A5B06;
   background: #FEF7E5;
-  border-color: #E5C169;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background .15s, color .15s, border-color .15s;
 }
 [data-theme="dark"] .btn-star {
   color: #FBBF24;
@@ -346,11 +279,11 @@ footer {
   border-color: #F59E0B;
 }
 [data-theme="dark"] .btn-star:hover { color: #1F1502; }
+.btn-star:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
 
 </style>
 </head>
 <body>
-<div class="wm-layer" aria-hidden="true"></div>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
   <symbol id="i-brand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
     <circle cx="12" cy="12" r="9"/><circle cx="9.5" cy="10" r="1.4"/><circle cx="14.8" cy="13.8" r="1.8"/><path d="M13.5 8.5c1.5 0 2.5 1 2.5 2.5"/><path d="M8.5 15c1.2.8 2.8 1 4.2.5"/>
@@ -392,9 +325,15 @@ footer {
     <span class="brand-mark"><svg class="ico" aria-hidden="true"><use href="#i-brand"/></svg></span>
     <span>环境微生物学</span>
   </div>
-  <button class="icon-btn" id="themeBtn" aria-label="切换亮暗主题" title="切换亮暗主题">
-    <svg class="ico" aria-hidden="true"><use id="themeIco" href="#i-moon"/></svg>
-  </button>
+  <div style="display:inline-flex;align-items:center;gap:8px;">
+    <a class="btn-star" href="https://github.com/68wpmvzdz5-collab/env-microbiology-review" target="_blank" rel="noopener noreferrer" aria-label="为 Artapple 点个 Star" title="为 Artapple 点个 Star">
+      <svg class="ico" style="width:15px;height:15px" aria-hidden="true"><use href="#i-star"/></svg>
+      <span>Star</span>
+    </a>
+    <button class="icon-btn" id="themeBtn" aria-label="切换亮暗主题" title="切换亮暗主题">
+      <svg class="ico" aria-hidden="true"><use id="themeIco" href="#i-moon"/></svg>
+    </button>
+  </div>
 </div>
 <main>
   <div class="wrap">
