@@ -532,8 +532,6 @@ details.qa li { margin: 5px 0; }
 
 /* Cloze Recall Mode */
 body.cloze-on strong.cloze {
-  background: var(--ink);
-  color: transparent !important;
   border-radius: 5px;
   padding: 0 4px;
   margin: 0 1px;
@@ -541,11 +539,27 @@ body.cloze-on strong.cloze {
   user-select: none;
   transition: background .15s, color .15s;
 }
-body.cloze-on strong.cloze:hover { opacity: .85; }
+body.cloze-on strong.cloze:not(.show) {
+  background: var(--ink);
+  color: transparent !important;
+}
+body.cloze-on strong.cloze:not(.show) * {
+  background: transparent !important;
+  border-color: transparent !important;
+  color: transparent !important;
+  box-shadow: none !important;
+}
+body.cloze-on strong.cloze:not(.show):hover { opacity: .85; }
 body.cloze-on strong.cloze.show {
   background: var(--amber-soft);
   color: var(--ink) !important;
   box-shadow: inset 0 -2px 0 var(--amber-border);
+}
+body.cloze-on strong.cloze.show code {
+  background: transparent;
+  border-color: transparent;
+  padding: 0;
+  color: inherit;
 }
 
 /* Mobile */
