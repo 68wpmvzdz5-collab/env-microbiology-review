@@ -357,9 +357,11 @@ input[type="range"] { accent-color: var(--primary); }
   .opt { padding: 10px 11px; }
   .tab { padding: 9px 10px; font-size: 13px; }
   .tab .t-meta { display: none; }
+  .btn-star .star-lbl { display: none; }
+  .btn-star { width: 34px; padding: 0; }
 }
 @media print {
-  .header, .toolbar, .hint-bar, .e-actions { display: none !important; }
+  .header, .toolbar, .hint-bar, .e-actions, .page-foot { display: none !important; }
   .panel { display: block !important; }
   .kw-box, .ans-box { display: block !important; }
   .card { box-shadow: none; break-inside: avoid; }
@@ -367,9 +369,107 @@ input[type="range"] { accent-color: var(--primary); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }
 }
+
+.wm-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  user-select: none;
+  z-index: 45;
+  opacity: 0.05;
+  background-repeat: repeat;
+  background-size: 260px 180px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='180' viewBox='0 0 260 180'%3E%3Ctext x='24' y='72' transform='rotate(-22 24 72)' font-family='system-ui,-apple-system,Segoe UI,sans-serif' font-size='20' font-weight='700' letter-spacing='2' fill='%23146C4B'%3EArtapple%3C/text%3E%3Ctext x='148' y='152' transform='rotate(-22 148 152)' font-family='system-ui,-apple-system,Segoe UI,sans-serif' font-size='16' font-weight='600' letter-spacing='1.5' fill='%23146C4B'%3EArtapple%3C/text%3E%3C/svg%3E");
+}
+[data-theme="dark"] .wm-layer {
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='180' viewBox='0 0 260 180'%3E%3Ctext x='24' y='72' transform='rotate(-22 24 72)' font-family='system-ui,-apple-system,Segoe UI,sans-serif' font-size='20' font-weight='700' letter-spacing='2' fill='%2334D399'%3EArtapple%3C/text%3E%3Ctext x='148' y='152' transform='rotate(-22 148 152)' font-family='system-ui,-apple-system,Segoe UI,sans-serif' font-size='16' font-weight='600' letter-spacing='1.5' fill='%2334D399'%3EArtapple%3C/text%3E%3C/svg%3E");
+}
+.page-foot {
+  margin-top: 28px;
+  padding: 14px 16px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.foot-star {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 11px;
+  border-radius: 99px;
+  text-decoration: none;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #9A5B06;
+  background: #FEF7E5;
+  border: 1px solid #E5C169;
+  transition: background .15s, color .15s, border-color .15s;
+}
+[data-theme="dark"] .foot-star {
+  color: #FBBF24;
+  background: #2B2210;
+  border-color: #785A18;
+}
+.foot-star:hover {
+  background: #F59E0B;
+  color: #FFFFFF;
+  border-color: #F59E0B;
+}
+[data-theme="dark"] .foot-star:hover { color: #1F1502; }
+.side-star {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 10px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #9A5B06;
+  background: #FEF7E5;
+  border: 1px solid #E5C169;
+  transition: background .15s, color .15s, border-color .15s;
+}
+[data-theme="dark"] .side-star {
+  color: #FBBF24;
+  background: #2B2210;
+  border-color: #785A18;
+}
+.side-star:hover {
+  background: #F59E0B;
+  color: #FFFFFF;
+  border-color: #F59E0B;
+}
+[data-theme="dark"] .side-star:hover { color: #1F1502; }
+.btn-star {
+  color: #9A5B06;
+  background: #FEF7E5;
+  border-color: #E5C169;
+}
+[data-theme="dark"] .btn-star {
+  color: #FBBF24;
+  background: #2B2210;
+  border-color: #785A18;
+}
+.btn-star:hover {
+  background: #F59E0B;
+  color: #FFFFFF;
+  border-color: #F59E0B;
+}
+[data-theme="dark"] .btn-star:hover { color: #1F1502; }
+
 </style>
 </head>
 <body>
+<div class="wm-layer" aria-hidden="true"></div>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
   <symbol id="i-brand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
     <circle cx="12" cy="12" r="9"/><circle cx="9.5" cy="10" r="1.4"/><circle cx="14.8" cy="13.8" r="1.8"/><path d="M13.5 8.5c1.5 0 2.5 1 2.5 2.5"/><path d="M8.5 15c1.2.8 2.8 1 4.2.5"/>
@@ -403,6 +503,8 @@ input[type="range"] { accent-color: var(--primary); }
   <symbol id="i-rotate" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol>
   <symbol id="i-zap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h8l-1 8 10-12h-8l1-8z"/></symbol>
   <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2.5 14.9 8.4 21.4 9.3 16.7 13.9 17.8 20.4 12 17.3 6.2 20.4 7.3 13.9 2.6 9.3 9.1 8.4 12 2.5"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></symbol>
 </svg>
 
 <header class="header">
@@ -416,6 +518,10 @@ input[type="range"] { accent-color: var(--primary); }
         <span class="stat-pill">单选<b id="sMcq">0/40</b></span>
         <span class="stat-pill">填空<b id="sBlk">0/237空</b></span>
         <span class="stat-pill">大题<b id="sEss">0/73</b></span>
+        <a class="btn btn-star" href="https://github.com/68wpmvzdz5-collab/env-microbiology-review" target="_blank" rel="noopener noreferrer" aria-label="为 Artapple 点个 Star" title="不妨为 Artapple 点个 Star">
+          <svg class="ico ico-sm" aria-hidden="true"><use href="#i-star"/></svg>
+          <span class="star-lbl">Star</span>
+        </a>
         <a class="btn" href="环境微生物学_复习宝典.html">
           <svg class="ico ico-sm" aria-hidden="true"><use href="#i-book"/></svg>
           <span>复习宝典</span>
@@ -535,6 +641,14 @@ input[type="range"] { accent-color: var(--primary); }
     <div id="exRes" style="display:none;"></div>
     <div id="exBody"><div class="empty">点击「开始新模拟卷」立即按真实分值比例抽题</div></div>
   </section>
+
+  <footer class="page-foot">
+    <span>整理：<b>Artapple</b> · 觉得刷题工具好用？</span>
+    <a class="foot-star" href="https://github.com/68wpmvzdz5-collab/env-microbiology-review" target="_blank" rel="noopener noreferrer">
+      <svg class="ico ico-sm" style="width:14px;height:14px" aria-hidden="true"><use href="#i-star"/></svg>
+      不妨为 Artapple 点个 Star
+    </a>
+  </footer>
 
 </main>
 
