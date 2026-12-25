@@ -3,177 +3,445 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>环境微生物学 · 考前刷题冲刺（简明版）</title>
+<title>环境微生物学 · 考前刷题冲刺</title>
 <style>
 :root {
-  --bg: #f5f7f9;
-  --surface: #ffffff;
-  --alt: #eef2f5;
-  --text: #1c2733;
-  --muted: #5a6875;
-  --border: #d8e0e6;
-  --primary: #1a5f8e;
-  --primary-soft: #e6f1f8;
-  --accent: #0f8b8d;
-  --ok: #1b8a5a;
-  --ok-bg: #e7f6ee;
-  --err: #c93b3b;
-  --err-bg: #fdecec;
-  --warn: #b7791f;
-  --warn-bg: #fef7e0;
-  --shadow: 0 2px 10px rgba(20, 40, 60, 0.06);
+  --bg: #F6F7F5;
+  --surface: #FFFFFF;
+  --surface-2: #EEF1EE;
+  --border: #DCE2DD;
+  --border-strong: #C3CCC5;
+  --ink: #16231C;
+  --ink-2: #4A5B52;
+  --ink-3: #64756C;
+  --primary: #146C4B;
+  --primary-soft: #E8F5EF;
+  --primary-hover: #0F563B;
+  --ok: #146C4B;
+  --ok-soft: #E8F5EF;
+  --amber: #9A5B06;
+  --amber-soft: #FEF7E5;
+  --amber-border: #E5C169;
+  --err: #B42318;
+  --err-soft: #FEF2F2;
+  --err-border: #F2B8B5;
+  --info: #1D4ED8;
+  --info-soft: #EFF6FF;
+  --shadow-sm: 0 1px 2px rgba(22,35,28,.04);
+  --shadow-md: 0 1px 3px rgba(22,35,28,.05), 0 8px 24px rgba(22,35,28,.04);
+  --radius: 14px;
 }
 [data-theme="dark"] {
-  --bg: #11161a;
-  --surface: #1a2127;
-  --alt: #222b33;
-  --text: #e6edf3;
-  --muted: #93a3b1;
-  --border: #2e3a44;
-  --primary: #63b3ed;
-  --primary-soft: #1b3144;
-  --accent: #4fd1c5;
-  --ok: #48bb78;
-  --ok-bg: #173326;
-  --err: #f56565;
-  --err-bg: #3b1e1e;
-  --warn: #ecc94b;
-  --warn-bg: #383016;
-  --shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+  --bg: #0E1311;
+  --surface: #151C19;
+  --surface-2: #1D2723;
+  --border: #293630;
+  --border-strong: #374941;
+  --ink: #E8F0EC;
+  --ink-2: #A3B5AC;
+  --ink-3: #83978D;
+  --primary: #34D399;
+  --primary-soft: #122B22;
+  --primary-hover: #6EE7B7;
+  --ok: #34D399;
+  --ok-soft: #122B22;
+  --amber: #FBBF24;
+  --amber-soft: #2B2210;
+  --amber-border: #785A18;
+  --err: #F87171;
+  --err-soft: #2E1718;
+  --err-border: #6E2B2A;
+  --info: #60A5FA;
+  --info-soft: #142238;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,.25);
+  --shadow-md: 0 2px 10px rgba(0,0,0,.32);
 }
 * { box-sizing: border-box; }
+html { color-scheme: light dark; scroll-padding-top: 112px; }
 body {
   margin: 0;
-  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
-  background: var(--bg); color: var(--text); line-height: 1.6; font-size: 14.5px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
 }
+.ico { width: 17px; height: 17px; flex-shrink: 0; display: inline-block; }
+.ico-sm { width: 15px; height: 15px; }
+button, a, input, select, textarea { font-family: inherit; }
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+/* Sticky Header */
 .header {
-  background: var(--surface); border-bottom: 1px solid var(--border);
-  position: sticky; top: 0; z-index: 100; box-shadow: var(--shadow);
+  position: sticky; top: 0; z-index: 100;
+  background: color-mix(in srgb, var(--surface) 90%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
 }
-.header-in { max-width: 1040px; margin: 0 auto; padding: 10px 16px 0; }
-.top-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: space-between; }
-.brand { font-size: 16px; font-weight: 800; color: var(--primary); }
-.stats { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; font-size: 12.5px; }
-.pill { background: var(--alt); border: 1px solid var(--border); border-radius: 99px; padding: 2px 10px; }
-.pill b { color: var(--primary); }
-.tabs { display: flex; gap: 4px; margin-top: 8px; overflow-x: auto; }
+.header-in { max-width: 980px; margin: 0 auto; padding: 11px 18px 0; }
+.top-row {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 10px; flex-wrap: wrap;
+}
+.brand {
+  display: inline-flex; align-items: center; gap: 9px;
+  font-size: 15.5px; font-weight: 750; color: var(--ink);
+  letter-spacing: -0.01em;
+}
+.brand-mark {
+  width: 30px; height: 30px; border-radius: 8px;
+  background: var(--info-soft); color: var(--info);
+  display: grid; place-items: center;
+  border: 1px solid color-mix(in srgb, var(--info) 18%, transparent);
+}
+.stats {
+  display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
+  font-size: 12.5px; font-variant-numeric: tabular-nums;
+}
+.stat-pill {
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: 99px; padding: 3px 10px; color: var(--ink-2);
+  white-space: nowrap;
+}
+.stat-pill b { color: var(--ink); font-weight: 750; margin-left: 2px; }
+.tabs {
+  display: flex; gap: 4px; margin-top: 10px; overflow-x: auto;
+  scrollbar-width: none;
+}
+.tabs::-webkit-scrollbar { display: none; }
 .tab {
-  border: none; background: transparent; color: var(--muted); font-size: 14px; font-weight: 700;
-  padding: 9px 14px; border-bottom: 3px solid transparent; cursor: pointer; white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 6px;
+  border: none; background: transparent;
+  color: var(--ink-2);
+  font-size: 13.8px; font-weight: 650;
+  padding: 10px 14px;
+  border-bottom: 2.5px solid transparent;
+  cursor: pointer; white-space: nowrap;
+  transition: color .15s, border-color .15s;
 }
+.tab:hover { color: var(--ink); }
 .tab.active { color: var(--primary); border-bottom-color: var(--primary); }
-.container { max-width: 1040px; margin: 0 auto; padding: 16px 16px 60px; }
+.tab .t-meta { font-size: 11.5px; opacity: .78; font-variant-numeric: tabular-nums; }
+
+/* Layout */
+.container { max-width: 980px; margin: 0 auto; padding: 20px 18px 72px; }
 .panel { display: none; }
 .panel.active { display: block; }
 .hint-bar {
-  background: var(--primary-soft); color: var(--text); border-left: 4px solid var(--primary);
-  border-radius: 0 9px 9px 0; padding: 7px 12px; font-size: 13px; margin-bottom: 12px;
-}
-.toolbar {
-  display: flex; flex-wrap: wrap; gap: 7px; align-items: center;
+  display: flex; align-items: center; gap: 8px;
   background: var(--surface); border: 1px solid var(--border);
-  border-radius: 10px; padding: 9px 12px; margin-bottom: 14px; box-shadow: var(--shadow);
+  border-left: 3px solid var(--primary);
+  border-radius: 10px;
+  padding: 9px 14px; font-size: 13.5px; color: var(--ink-2);
+  margin-bottom: 14px;
+}
+.hint-bar b { color: var(--ink); }
+
+/* Toolbar & Controls */
+.toolbar {
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 10px 12px; margin-bottom: 16px;
+  box-shadow: var(--shadow-sm);
+}
+.seg {
+  display: inline-flex; background: var(--surface-2);
+  border: 1px solid var(--border); border-radius: 9px; padding: 2px;
+}
+.seg button {
+  height: 30px; border: none; background: transparent;
+  color: var(--ink-2); font-size: 13px; font-weight: 600;
+  padding: 0 11px; border-radius: 7px; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 5px;
+  transition: background .15s, color .15s;
+}
+.seg button.active {
+  background: var(--surface); color: var(--ink);
+  box-shadow: 0 1px 2px rgba(0,0,0,.08);
 }
 select, input[type="text"] {
-  padding: 6px 10px; border: 1px solid var(--border); border-radius: 8px;
-  background: var(--alt); color: var(--text); font-size: 13px; outline: none;
+  height: 34px; padding: 0 10px;
+  border: 1px solid var(--border); border-radius: 8px;
+  background: var(--surface-2); color: var(--ink);
+  font-size: 13px; max-width: 210px;
 }
+select:focus, input[type="text"]:focus { border-color: var(--primary); background: var(--surface); }
 .btn {
-  border: 1px solid var(--border); background: var(--surface); color: var(--text);
-  padding: 5px 11px; border-radius: 8px; font-size: 13px; font-weight: 600;
-  cursor: pointer; white-space: nowrap; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;
+  height: 34px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--ink);
+  padding: 0 12px; border-radius: 8px;
+  font-size: 13px; font-weight: 600;
+  cursor: pointer; white-space: nowrap; text-decoration: none;
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  transition: background .15s, border-color .15s, color .15s;
 }
-.btn:hover { border-color: var(--primary); color: var(--primary); }
-.btn.active, .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
-.btn-accent { background: var(--accent); color: #fff; border-color: var(--accent); }
-.btn-ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok); }
-.btn-warn { background: var(--warn-bg); color: var(--warn); border-color: var(--warn); }
+.btn:hover { border-color: var(--border-strong); background: var(--surface-2); }
+.btn.active, .btn-primary {
+  background: var(--primary); color: #FFFFFF; border-color: var(--primary);
+}
+[data-theme="dark"] .btn.active, [data-theme="dark"] .btn-primary { color: #062116; }
+.btn-primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); color: #FFFFFF; }
+[data-theme="dark"] .btn-primary:hover { color: #062116; }
+.btn-soft { background: var(--primary-soft); color: var(--primary); border-color: color-mix(in srgb, var(--primary) 26%, transparent); }
+.btn-warn { background: var(--amber-soft); color: var(--amber); border-color: var(--amber-border); }
+.btn-ok { background: var(--ok-soft); color: var(--ok); border-color: color-mix(in srgb, var(--ok) 35%, transparent); }
+.icon-btn {
+  width: 34px; height: 34px; padding: 0;
+  border: 1px solid var(--border); border-radius: 8px;
+  background: var(--surface); color: var(--ink-2);
+  display: grid; place-items: center; cursor: pointer;
+}
+.icon-btn:hover { border-color: var(--primary); color: var(--primary); }
 .spacer { flex: 1; }
+
+/* Cards */
 .card {
   background: var(--surface); border: 1px solid var(--border);
-  border-radius: 11px; padding: 14px 18px; margin-bottom: 12px; box-shadow: var(--shadow);
+  border-radius: var(--radius); padding: 18px 20px; margin-bottom: 12px;
+  box-shadow: var(--shadow-sm);
 }
-.meta { font-size: 12px; color: var(--muted); display: flex; gap: 7px; flex-wrap: wrap; align-items: center; margin-bottom: 6px; }
-.badge { padding: 1px 7px; border-radius: 99px; font-weight: 700; font-size: 11.5px; }
-.b-mod { background: var(--primary-soft); color: var(--primary); }
-.b-hw { background: var(--err-bg); color: var(--err); }
-.b-ex { background: var(--warn-bg); color: var(--warn); }
+.meta {
+  display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+  font-size: 12px; color: var(--ink-3); margin-bottom: 8px;
+  font-variant-numeric: tabular-nums;
+}
+.badge {
+  padding: 2px 8px; border-radius: 6px; font-weight: 700; font-size: 11.5px;
+}
+.b-mod { background: var(--surface-2); color: var(--ink-2); }
+.b-hw { background: var(--err-soft); color: var(--err); }
+.b-ex { background: var(--amber-soft); color: var(--amber); }
+.b-pdf { background: var(--info-soft); color: var(--info); }
+.q-title {
+  font-weight: 700; font-size: 15px; color: var(--ink);
+  margin-bottom: 12px; line-height: 1.55;
+}
+
 /* MCQ */
-.q-title { font-weight: 700; font-size: 14.8px; margin-bottom: 8px; }
-.opts { display: grid; gap: 6px; }
+.opts { display: grid; gap: 8px; }
 .opt {
-  text-align: left; padding: 8px 12px; border: 1px solid var(--border); border-radius: 8px;
-  background: var(--alt); color: var(--text); cursor: pointer; font-size: 13.8px;
+  display: flex; align-items: flex-start; gap: 10px;
+  text-align: left; width: 100%;
+  padding: 10px 13px;
+  border: 1px solid var(--border); border-radius: 10px;
+  background: var(--surface); color: var(--ink);
+  cursor: pointer; font-size: 14px; line-height: 1.5;
+  transition: border-color .14s, background .14s;
 }
 .opt:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
-.opt.ok { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); font-weight: 700; }
-.opt.bad { background: var(--err-bg); border-color: var(--err); color: var(--err); font-weight: 700; }
-.exp { margin-top: 8px; padding: 7px 11px; background: var(--alt); border-left: 3px solid var(--primary); border-radius: 0 7px 7px 0; font-size: 13.2px; }
-/* Blank */
-.b-line { font-size: 14.8px; line-height: 2; }
-.b-rev {
-  display: inline-block; min-width: 78px; padding: 0 9px; margin: 0 3px;
-  border-bottom: 2px solid var(--accent); background: var(--alt); border-radius: 4px 4px 0 0;
-  color: transparent; font-weight: 700; cursor: pointer; user-select: none; text-align: center;
-}
-.b-rev.show { color: var(--accent); background: var(--ok-bg); }
-.b-inp {
-  display: inline-block; width: 126px; padding: 2px 6px; margin: 0 3px;
-  border: none; border-bottom: 2px solid var(--primary); background: var(--primary-soft);
-  color: var(--text); font-weight: 700; font-size: 13.5px; text-align: center; border-radius: 4px 4px 0 0; outline: none;
-}
-.b-inp.ok { background: var(--ok-bg); border-bottom-color: var(--ok); color: var(--ok); }
-.b-inp.bad { background: var(--err-bg); border-bottom-color: var(--err); color: var(--err); }
-.b-hint { font-size: 12px; font-weight: 700; margin-left: 3px; color: var(--ok); }
-.b-hint.bad { color: var(--err); }
-/* Essay */
-.e-actions { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; margin-top: 8px; }
-.kw-box, .ans-box {
-  display: none; margin-top: 9px; padding: 9px 13px; border-radius: 8px; font-size: 13.5px;
-}
-.kw-box.show, .ans-box.show { display: block; }
-.kw-box { background: var(--warn-bg); border-left: 4px solid var(--warn); }
-.ans-box { background: var(--alt); border-left: 4px solid var(--primary); }
-.kw-chip {
-  display: inline-block; padding: 1px 7px; margin: 2px 4px 2px 0;
-  border-radius: 99px; border: 1px solid var(--warn); color: var(--warn); background: var(--surface);
+.opt-key {
+  width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0;
+  display: grid; place-items: center; margin-top: 1px;
+  background: var(--surface-2); color: var(--ink-2);
   font-size: 12px; font-weight: 700;
 }
-.ans-box ol { margin: 4px 0 0; padding-left: 19px; }
-.ans-box li { margin: 4px 0; }
-/* Exam */
-.exam-top {
-  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
-  background: var(--primary-soft); border: 1px solid var(--primary); border-radius: 11px; padding: 12px 16px; margin-bottom: 14px;
+.opt.ok { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); font-weight: 650; }
+.opt.ok .opt-key { background: var(--ok); color: #FFFFFF; }
+[data-theme="dark"] .opt.ok .opt-key { color: #062116; }
+.opt.bad { background: var(--err-soft); border-color: var(--err); color: var(--err); font-weight: 650; }
+.opt.bad .opt-key { background: var(--err); color: #FFFFFF; }
+.opt-mark { margin-left: auto; margin-top: 2px; }
+.exp {
+  margin-top: 12px; padding: 10px 14px;
+  background: var(--surface-2); border-left: 3px solid var(--primary);
+  border-radius: 0 9px 9px 0; font-size: 13.5px; color: var(--ink);
 }
-.timer { font-family: Consolas, monospace; font-size: 19px; font-weight: 800; color: var(--primary); background: var(--surface); padding: 3px 10px; border-radius: 7px; border: 1px solid var(--border); }
-.ex-sec { font-size: 16px; font-weight: 800; color: var(--primary); margin: 16px 0 8px; border-left: 4px solid var(--primary); padding-left: 9px; }
-.score-banner { background: var(--ok-bg); border: 2px solid var(--ok); border-radius: 11px; padding: 13px 16px; margin-bottom: 14px; }
-.big { font-size: 26px; font-weight: 900; color: var(--ok); }
-.empty { text-align: center; color: var(--muted); padding: 28px; background: var(--surface); border: 1px dashed var(--border); border-radius: 11px; }
-textarea.ta { width: 100%; min-height: 62px; margin-top: 7px; padding: 7px 9px; border: 1px solid var(--border); border-radius: 7px; background: var(--surface); color: var(--text); font-family: inherit; font-size: 13.2px; }
+
+/* Blanks */
+.b-line { font-size: 15px; line-height: 2.15; }
+.b-rev {
+  display: inline-block; min-width: 82px; padding: 1px 10px; margin: 0 3px;
+  border-bottom: 2px solid var(--primary);
+  background: var(--surface-2); border-radius: 6px 6px 0 0;
+  color: transparent; font-weight: 700; cursor: pointer;
+  user-select: none; text-align: center; line-height: 1.5;
+  transition: background .15s, color .15s;
+}
+.b-rev:hover { background: var(--primary-soft); }
+.b-rev.show { color: var(--primary); background: var(--primary-soft); }
+.b-inp {
+  display: inline-block; width: 136px; height: 30px; padding: 0 8px; margin: 0 3px;
+  border: 1px solid var(--border-strong); border-bottom: 2px solid var(--primary);
+  background: var(--surface-2); color: var(--ink);
+  font-weight: 650; font-size: 13.8px; text-align: center;
+  border-radius: 6px;
+}
+.b-inp:focus { background: var(--surface); border-color: var(--primary); }
+.b-inp.ok { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
+.b-inp.bad { background: var(--err-soft); border-color: var(--err); color: var(--err); }
+.b-hint { font-size: 12px; font-weight: 700; margin-left: 4px; color: var(--ok); }
+.b-hint.bad { color: var(--err); }
+
+/* Essays */
+.e-actions {
+  display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+  padding-top: 4px;
+}
+.kw-box, .ans-box {
+  display: none; margin-top: 12px; padding: 12px 15px;
+  border-radius: 10px; font-size: 13.8px; line-height: 1.68;
+}
+.kw-box.show, .ans-box.show { display: block; }
+.kw-box { background: var(--amber-soft); border: 1px solid var(--amber-border); }
+.ans-box { background: var(--surface-2); border: 1px solid var(--border); }
+.kw-chip {
+  display: inline-block; padding: 2px 9px; margin: 2px 5px 2px 0;
+  border-radius: 99px; border: 1px solid var(--amber-border);
+  color: var(--amber); background: var(--surface);
+  font-size: 12.2px; font-weight: 650;
+}
+.pt-key {
+  display: inline-block; font-size: 12px; font-weight: 700;
+  color: var(--primary); background: var(--primary-soft);
+  padding: 1px 7px; border-radius: 5px; margin-right: 6px;
+}
+.ans-box ol { margin: 4px 0 0; padding-left: 20px; }
+.ans-box li { margin: 6px 0; }
+
+/* Exam Simulator */
+.exam-top {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 16px 20px; margin-bottom: 16px;
+  box-shadow: var(--shadow-md);
+}
+.timer-wrap { display: inline-flex; align-items: center; gap: 8px; }
+.timer {
+  font-family: ui-monospace, "Cascadia Code", "Consolas", monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 20px; font-weight: 800; color: var(--ink);
+  background: var(--surface-2); border: 1px solid var(--border);
+  padding: 4px 12px; border-radius: 9px;
+}
+.ex-sec {
+  font-size: 16px; font-weight: 800; color: var(--ink);
+  margin: 22px 0 10px;
+  border-left: 4px solid var(--primary); padding-left: 10px;
+}
+.score-banner {
+  background: var(--ok-soft); border: 1px solid var(--ok);
+  border-radius: var(--radius); padding: 16px 20px; margin-bottom: 16px;
+  display: flex; align-items: baseline; flex-wrap: wrap; gap: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.score-banner .big { font-size: 28px; font-weight: 850; color: var(--ok); }
+.ex-opt {
+  display: flex; align-items: center; gap: 9px;
+  padding: 8px 11px; margin: 5px 0;
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: 8px; cursor: pointer; font-size: 14px;
+}
+.ex-opt:hover { border-color: var(--primary); }
+.ex-opt input { accent-color: var(--primary); width: 16px; height: 16px; }
+textarea.ta {
+  width: 100%; min-height: 70px; margin-top: 8px; padding: 9px 11px;
+  border: 1px solid var(--border); border-radius: 9px;
+  background: var(--surface-2); color: var(--ink); font-size: 13.5px; resize: vertical;
+}
+textarea.ta:focus { background: var(--surface); border-color: var(--primary); }
+input[type="range"] { accent-color: var(--primary); }
+.empty {
+  text-align: center; color: var(--ink-2);
+  padding: 36px 20px; background: var(--surface);
+  border: 1px dashed var(--border-strong); border-radius: var(--radius);
+}
+@media (max-width: 700px) {
+  .header-in { padding: 10px 12px 0; }
+  .container { padding: 14px 12px 56px; }
+  .card { padding: 15px 15px; }
+  .b-inp { width: 112px; }
+  .stat-pill { display: none; }
+  .btn, select, input[type="text"] { height: 38px; }
+  .opt { padding: 10px 11px; }
+  .tab { padding: 9px 10px; font-size: 13px; }
+  .tab .t-meta { display: none; }
+}
+@media print {
+  .header, .toolbar, .hint-bar, .e-actions { display: none !important; }
+  .panel { display: block !important; }
+  .kw-box, .ans-box { display: block !important; }
+  .card { box-shadow: none; break-inside: avoid; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+}
 </style>
 </head>
 <body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-brand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="9"/><circle cx="9.5" cy="10" r="1.4"/><circle cx="14.8" cy="13.8" r="1.8"/><path d="M13.5 8.5c1.5 0 2.5 1 2.5 2.5"/><path d="M8.5 15c1.2.8 2.8 1 4.2.5"/>
+  </symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.9 5.2A10.4 10.4 0 0 1 12 5c6.5 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.3M6.2 6.2A17.7 17.7 0 0 0 2 12s3.5 7 10 7a10.2 10.2 0 0 0 4.4-1"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 19.5V5.5M8 7h8M8 11h6"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 12.5 9 5 9-5M3 16.5l9 5 9-5"/></symbol>
+  <symbol id="i-file-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/></symbol>
+  <symbol id="i-hash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><circle cx="7" cy="7" r="1.2" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-clipboard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M9 12h6M9 16h4"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-arrow-l" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></symbol>
+  <symbol id="i-arrow-r" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+  <symbol id="i-table" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></symbol>
+  <symbol id="i-list-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 6 1.5 1.5L7 5M11 6h10M3 12l1.5 1.5L7 11M11 12h10M3 18l1.5 1.5L7 17M11 18h10"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="m10.85 12.15 9-9M16 7l3 3M18.5 4.5l2 2"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-shuffle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></symbol>
+  <symbol id="i-rotate" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h8l-1 8 10-12h-8l1-8z"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+</svg>
 
 <header class="header">
   <div class="header-in">
     <div class="top-row">
-      <div class="brand">🎯 考前刷题冲刺（精简版）</div>
+      <div class="brand">
+        <span class="brand-mark"><svg class="ico" aria-hidden="true"><use href="#i-target"/></svg></span>
+        <span>考前刷题冲刺</span>
+      </div>
       <div class="stats">
-        <span class="pill">单选 <b id="sMcq">0/40</b></span>
-        <span class="pill">填空 <b id="sBlk">0/237空</b></span>
-        <span class="pill">大题 <b id="sEss">0/73</b></span>
-        <a class="btn" href="环境微生物学_复习宝典.html">📖 复习宝典</a>
-        <button class="btn" id="themeBtn">🌙</button>
+        <span class="stat-pill">单选<b id="sMcq">0/40</b></span>
+        <span class="stat-pill">填空<b id="sBlk">0/237空</b></span>
+        <span class="stat-pill">大题<b id="sEss">0/73</b></span>
+        <a class="btn" href="环境微生物学_复习宝典.html">
+          <svg class="ico ico-sm" aria-hidden="true"><use href="#i-book"/></svg>
+          <span>复习宝典</span>
+        </a>
+        <button class="icon-btn" id="themeBtn" aria-label="切换亮暗主题" title="切换亮暗主题">
+          <svg class="ico" aria-hidden="true"><use id="themeIco" href="#i-moon"/></svg>
+        </button>
       </div>
     </div>
-    <nav class="tabs">
-      <button class="tab active" data-tab="mcq">① 单选 (5分)</button>
-      <button class="tab" data-tab="blank">② 填空 (20分·0.5/空)</button>
-      <button class="tab" data-tab="essay">③ 简答/论述 (75分)</button>
-      <button class="tab" data-tab="exam">④ 模拟考 (100分)</button>
+    <nav class="tabs" role="tablist" aria-label="题型切换">
+      <button class="tab active" role="tab" aria-selected="true" data-tab="mcq">
+        <svg class="ico ico-sm" aria-hidden="true"><use href="#i-list-check"/></svg>
+        <span>单选</span><span class="t-meta">5 分</span>
+      </button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="blank">
+        <svg class="ico ico-sm" aria-hidden="true"><use href="#i-pen"/></svg>
+        <span>填空</span><span class="t-meta">20 分</span>
+      </button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="essay">
+        <svg class="ico ico-sm" aria-hidden="true"><use href="#i-file-text"/></svg>
+        <span>简答与论述</span><span class="t-meta">75 分</span>
+      </button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="exam">
+        <svg class="ico ico-sm" aria-hidden="true"><use href="#i-clock"/></svg>
+        <span>模拟考</span><span class="t-meta">100 分</span>
+      </button>
     </nav>
   </div>
 </header>
@@ -181,37 +449,54 @@ textarea.ta { width: 100%; min-height: 62px; margin-top: 7px; padding: 7px 9px; 
 <main class="container">
 
   <!-- 1. MCQ -->
-  <section class="panel active" id="p-mcq">
-    <div class="hint-bar">点选项立即判对错并看一句话解析；错题自动收入「错题本」。</div>
+  <section class="panel active" id="p-mcq" role="tabpanel">
+    <div class="hint-bar">
+      <svg class="ico ico-sm" style="color:var(--primary)" aria-hidden="true"><use href="#i-info"/></svg>
+      <span>点击选项即时判对错并看解析，错题自动收入「错题本」。</span>
+    </div>
     <div class="toolbar">
-      <select id="mcqMod"><option value="all">全部模块</option></select>
+      <select id="mcqMod" aria-label="按模块筛选单选"><option value="all">全部模块</option></select>
       <button class="btn" id="mcqWrongBtn">错题本 (<span id="wCnt">0</span>)</button>
-      <button class="btn btn-accent" id="mcqRand5">抽 5 题小测</button>
+      <button class="btn btn-soft" id="mcqRand5">
+        <svg class="ico ico-sm" aria-hidden="true"><use href="#i-shuffle"/></svg>抽 5 题
+      </button>
       <button class="btn" id="mcqAllBtn">全部</button>
       <div class="spacer"></div>
-      <button class="btn" id="mcqReset">重置</button>
+      <button class="btn" id="mcqReset">
+        <svg class="ico ico-sm" aria-hidden="true"><use href="#i-rotate"/></svg>重置
+      </button>
     </div>
     <div id="mcqList"></div>
   </section>
 
   <!-- 2. BLANK -->
-  <section class="panel" id="p-blank">
-    <div class="hint-bar">每空 0.5 分：默认<b>点横线速背</b>，也可切换到<b>打字自测</b>自动判分。</div>
-    <div class="toolbar">
-      <button class="btn active" id="bFlashBtn">⚡ 点横线速背</button>
-      <button class="btn" id="bTypeBtn">✏️ 打字自测</button>
-      <select id="bMod"><option value="all">全部模块</option></select>
-      <button class="btn btn-accent" id="bRand40">抽 40 空 (20分)</button>
-      <div class="spacer"></div>
-      <button class="btn btn-primary" id="bActionBtn">全显 / 全隐</button>
+  <section class="panel" id="p-blank" role="tabpanel">
+    <div class="hint-bar">
+      <svg class="ico ico-sm" style="color:var(--primary)" aria-hidden="true"><use href="#i-info"/></svg>
+      <span>每空 0.5 分：默认<b>点横线速背</b>，可随时切到<b>打字自测</b>自动判分。</span>
     </div>
-    <div id="bScoreBox" class="card" style="display:none;"></div>
+    <div class="toolbar">
+      <div class="seg" role="group" aria-label="填空练习模式">
+        <button class="active" id="bFlashBtn"><svg class="ico ico-sm" aria-hidden="true"><use href="#i-zap"/></svg>速背</button>
+        <button id="bTypeBtn"><svg class="ico ico-sm" aria-hidden="true"><use href="#i-pen"/></svg>打字自测</button>
+      </div>
+      <select id="bMod" aria-label="按模块筛选填空"><option value="all">全部模块</option></select>
+      <button class="btn btn-soft" id="bRand40">
+        <svg class="ico ico-sm" aria-hidden="true"><use href="#i-shuffle"/></svg>抽 40 空 (20分)
+      </button>
+      <div class="spacer"></div>
+      <button class="btn btn-primary" id="bActionBtn">全部显示</button>
+    </div>
+    <div id="bScoreBox" class="card" style="display:none;font-variant-numeric:tabular-nums;"></div>
     <div id="bList"></div>
   </section>
 
   <!-- 3. ESSAY -->
-  <section class="panel" id="p-essay">
-    <div class="hint-bar">先点「<b>关键词</b>」默想 → 再点「<b>看答案</b>」核对精简采分点 → 最后标「<b>会了</b>」或「<b>再背</b>」。</div>
+  <section class="panel" id="p-essay" role="tabpanel">
+    <div class="hint-bar">
+      <svg class="ico ico-sm" style="color:var(--primary)" aria-hidden="true"><use href="#i-info"/></svg>
+      <span>先点「<b>关键词</b>」默想，再点「<b>看答案</b>」核对精简采分点，最后标「<b>已会</b>」或「<b>再背</b>」。</span>
+    </div>
     <div class="toolbar" id="eFilters">
       <button class="btn active" data-ef="all">全部</button>
       <button class="btn" data-ef="hw">作业必背</button>
@@ -220,27 +505,35 @@ textarea.ta { width: 100%; min-height: 62px; margin-top: 7px; padding: 7px 9px; 
       <button class="btn" data-ef="short">简答</button>
       <button class="btn" data-ef="long">论述</button>
       <button class="btn" data-ef="review">待复背</button>
-      <select id="eMod"><option value="all">全部模块</option></select>
-      <input type="text" id="eSearch" placeholder="搜关键词..." style="width:130px;" />
+      <select id="eMod" aria-label="按模块筛选大题"><option value="all">全部模块</option></select>
+      <input type="text" id="eSearch" placeholder="搜关键词..." aria-label="搜索大题" style="width:136px;" />
     </div>
     <div id="eList"></div>
   </section>
 
   <!-- 4. EXAM -->
-  <section class="panel" id="p-exam">
-    <div class="hint-bar">按真实分值组卷：<b>5 单选 (5分) + 40 空填空 (20分) + 5 简答 (35分) + 2 论述 (40分)</b>。</div>
+  <section class="panel" id="p-exam" role="tabpanel">
+    <div class="hint-bar">
+      <svg class="ico ico-sm" style="color:var(--primary)" aria-hidden="true"><use href="#i-info"/></svg>
+      <span>按真实分值组卷：<b>5 单选 (5分) + 40 空填空 (20分) + 5 简答 (35分) + 2 论述 (40分)</b>。</span>
+    </div>
     <div class="exam-top">
-      <div style="display:flex;gap:8px;align-items:center;">
+      <div class="timer-wrap">
+        <svg class="ico" style="color:var(--primary)" aria-hidden="true"><use href="#i-clock"/></svg>
         <span class="timer" id="exTimer">120:00</span>
         <button class="btn" id="exPause">暂停</button>
       </div>
       <div style="display:flex;gap:8px;">
-        <button class="btn btn-primary" id="exGen">🎲 开始新模拟卷</button>
-        <button class="btn btn-accent" id="exSubmit" style="display:none;">交卷算分</button>
+        <button class="btn btn-primary" id="exGen">
+          <svg class="ico ico-sm" aria-hidden="true"><use href="#i-shuffle"/></svg>开始新模拟卷
+        </button>
+        <button class="btn btn-soft" id="exSubmit" style="display:none;">
+          <svg class="ico ico-sm" aria-hidden="true"><use href="#i-check"/></svg>交卷算分
+        </button>
       </div>
     </div>
     <div id="exRes" style="display:none;"></div>
-    <div id="exBody"><div class="empty">点击「🎲 开始新模拟卷」立即开始练习</div></div>
+    <div id="exBody"><div class="empty">点击「开始新模拟卷」立即按真实分值比例抽题</div></div>
   </section>
 
 </main>
@@ -249,24 +542,27 @@ textarea.ta { width: 100%; min-height: 62px; margin-top: 7px; padding: 7px 9px; 
 <script>
 (function() {
   const DATA = JSON.parse(document.getElementById('bankData').textContent);
-  const KEY = 'env_micro_sprint_v2';
+  const KEY = 'env_micro_sprint_v3';
   const L = ['A', 'B', 'C', 'D'];
   let S = { theme: 'light', mcqAns: {}, mcqWrong: {}, bOk: {}, eState: {} };
   try { S = Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch(e) {}
   const save = () => localStorage.setItem(KEY, JSON.stringify(S));
 
+  const icon = (name, cls = 'ico ico-sm') => `<svg class="${cls}" aria-hidden="true"><use href="#${name}"/></svg>`;
+
   // Theme
   document.documentElement.setAttribute('data-theme', S.theme || 'light');
-  const tb = document.getElementById('themeBtn');
-  const syncT = () => tb.textContent = document.documentElement.getAttribute('data-theme') === 'dark' ? '☀️' : '🌙';
+  const tIco = document.getElementById('themeIco');
+  const syncT = () => tIco.setAttribute('href', document.documentElement.getAttribute('data-theme') === 'dark' ? '#i-sun' : '#i-moon');
   syncT();
-  tb.addEventListener('click', () => {
+  document.getElementById('themeBtn').addEventListener('click', () => {
     S.theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
     document.documentElement.setAttribute('data-theme', S.theme);
     save(); syncT();
   });
 
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const fmtPt = s => esc(s).replace(/【([^】]+)】/g, '<span class="pt-key">$1</span>');
   const shuffle = a => { const x = a.slice(); for (let i = x.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [x[i], x[j]] = [x[j], x[i]]; } return x; };
   const norm = s => String(s || '').trim().toLowerCase().replace(/[\s\u3000]+/g, '').replace(/（/g, '(').replace(/）/g, ')').replace(/，/g, ',').replace(/、/g, ',').replace(/⁺/g, '+').replace(/⁻/g, '-').replace(/₀/g, '0').replace(/₁/g, '1').replace(/₂/g, '2').replace(/₃/g, '3').replace(/₄/g, '4');
   const matchBlank = (u, exp) => { const nu = norm(u); return !!nu && exp.split('/').map(norm).includes(nu); };
@@ -305,9 +601,9 @@ textarea.ta { width: 100%; min-height: 62px; margin-top: 7px; padding: 7px 9px; 
   // Tabs
   document.querySelectorAll('.tab').forEach(t => {
     t.addEventListener('click', () => {
-      document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+      document.querySelectorAll('.tab').forEach(x => { x.classList.remove('active'); x.setAttribute('aria-selected', 'false'); });
       document.querySelectorAll('.panel').forEach(x => x.classList.remove('active'));
-      t.classList.add('active');
+      t.classList.add('active'); t.setAttribute('aria-selected', 'true');
       document.getElementById('p-' + t.dataset.tab).classList.add('active');
     });
   });
@@ -324,11 +620,14 @@ textarea.ta { width: 100%; min-height: 62px; margin-top: 7px; padding: 7px 9px; 
     el.innerHTML = list.map((q, i) => {
       const c = S.mcqAns[q.id], done = c !== undefined;
       const opts = q.options.map((o, oi) => {
-        let cls = 'opt';
-        if (done) cls += oi === q.answer ? ' ok' : (oi === c ? ' bad' : '');
-        return `<button class="${cls}" data-qid="${q.id}" data-oi="${oi}" ${done ? 'disabled' : ''}><b>${L[oi]}.</b> ${esc(o)}</button>`;
+        let cls = 'opt', mark = '';
+        if (done) {
+          if (oi === q.answer) { cls += ' ok'; mark = `<span class="opt-mark">${icon('i-check')}</span>`; }
+          else if (oi === c) { cls += ' bad'; mark = `<span class="opt-mark">${icon('i-x')}</span>`; }
+        }
+        return `<button class="${cls}" data-qid="${q.id}" data-oi="${oi}" ${done ? 'disabled' : ''}><span class="opt-key">${L[oi]}</span><span>${esc(o)}</span>${mark}</button>`;
       }).join('');
-      const exp = done ? `<div class="exp"><b>答案：${L[q.answer]}</b>｜${esc(q.explanation)} <span style="color:var(--muted);font-size:12px;">(${esc(q.source)})</span></div>` : '';
+      const exp = done ? `<div class="exp"><b>答案：${L[q.answer]}</b>　${esc(q.explanation)} <span style="color:var(--ink-3);font-size:12px;">(${esc(q.source)})</span></div>` : '';
       return `<div class="card"><div class="meta"><span class="badge b-mod">${esc(q.module)}</span><span>${esc(q.id)}</span></div><div class="q-title">${i + 1}. ${esc(q.question)}</div><div class="opts">${opts}</div>${exp}</div>`;
     }).join('');
   }
@@ -348,7 +647,7 @@ textarea.ta { width: 100%; min-height: 62px; margin-top: 7px; padding: 7px 9px; 
   document.getElementById('mcqAllBtn').addEventListener('click', () => { mcqSub = null; wrongOnly = false; document.getElementById('mcqMod').value = 'all'; document.getElementById('mcqWrongBtn').classList.remove('active'); drawMcq(); });
   document.getElementById('mcqReset').addEventListener('click', () => { S.mcqAns = {}; S.mcqWrong = {}; save(); stats(); drawMcq(); });
 
-  // ---- 2. BLANK (Default: Flash click) ----
+  // ---- 2. BLANK ----
   let bMode = 'flash', bSub = null, bAllShow = false;
   function drawBlank() {
     const mod = document.getElementById('bMod').value;
@@ -362,17 +661,22 @@ textarea.ta { width: 100%; min-height: 62px; margin-top: 7px; padding: 7px 9px; 
       const html = p.parts.map(pt => {
         if (pt.t === 'txt') return esc(pt.v);
         const k = `${b.id}#${pt.i}`;
-        if (bMode === 'flash') return `<span class="b-rev ${bAllShow ? 'show' : ''}" data-k="${k}">${esc(pt.v)}</span>`;
+        if (bMode === 'flash') return `<span class="b-rev ${bAllShow ? 'show' : ''}" role="button" tabindex="0" data-k="${k}" aria-label="点击显示答案">${esc(pt.v)}</span>`;
         return `<input class="b-inp" data-k="${k}" data-ans="${esc(pt.v)}" placeholder="0.5分" autocomplete="off" /><span class="b-hint" data-h="${k}"></span>`;
       }).join('');
-      return `<div class="card"><div class="meta"><span class="badge b-mod">${esc(b.module)}</span><span>${p.ans.length}空=${(p.ans.length * 0.5).toFixed(1)}分</span><span>${esc(b.source)}</span></div><div class="b-line">${i + 1}. ${html}</div></div>`;
+      return `<div class="card"><div class="meta"><span class="badge b-mod">${esc(b.module)}</span><span>${p.ans.length} 空 · ${(p.ans.length * 0.5).toFixed(1)} 分</span><span>${esc(b.source)}</span></div><div class="b-line">${i + 1}. ${html}</div></div>`;
     }).join('');
   }
+  function revealBlank(r) {
+    const shown = r.classList.toggle('show');
+    if (shown) { S.bOk[r.dataset.k] = true; save(); stats(); }
+  }
   document.getElementById('bList').addEventListener('click', e => {
-    const r = e.target.closest('.b-rev');
-    if (r) {
-      const shown = r.classList.toggle('show');
-      if (shown) { S.bOk[r.dataset.k] = true; save(); stats(); }
+    const r = e.target.closest('.b-rev'); if (r) revealBlank(r);
+  });
+  document.getElementById('bList').addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('b-rev')) {
+      e.preventDefault(); revealBlank(e.target);
     }
   });
   document.getElementById('bFlashBtn').addEventListener('click', () => {
@@ -405,13 +709,13 @@ textarea.ta { width: 100%; min-height: 62px; margin-top: 7px; padding: 7px 9px; 
         const k = inp.dataset.k, h = document.querySelector(`#bList [data-h="${k}"]`);
         const right = matchBlank(inp.value, inp.dataset.ans);
         inp.classList.remove('ok', 'bad');
-        if (right) { ok++; inp.classList.add('ok'); S.bOk[k] = true; if (h) { h.className = 'b-hint'; h.textContent = '✓'; } }
+        if (right) { ok++; inp.classList.add('ok'); S.bOk[k] = true; if (h) { h.className = 'b-hint'; h.textContent = '正确'; } }
         else { inp.classList.add('bad'); if (h) { h.className = 'b-hint bad'; h.textContent = inp.dataset.ans; } }
       });
       save(); stats();
       const sb = document.getElementById('bScoreBox');
       sb.style.display = 'block';
-      sb.innerHTML = `答对 <b>${ok}/${inps.length}</b> 空，得分 <b style="color:var(--ok);font-size:17px;">${(ok * 0.5).toFixed(1)} / ${(inps.length * 0.5).toFixed(1)} 分</b>`;
+      sb.innerHTML = `答对 <b>${ok} / ${inps.length}</b> 空，得分 <b style="color:var(--ok);font-size:18px;">${(ok * 0.5).toFixed(1)} / ${(inps.length * 0.5).toFixed(1)} 分</b>`;
     }
   });
 
@@ -440,7 +744,7 @@ textarea.ta { width: 100%; min-height: 62px; margin-top: 7px; padding: 7px 9px; 
       const st = S.eState[e.id] || 'todo';
       const isHw = e.priority.includes('作业');
       const isPdf = e.priority.includes('拓展');
-      const bCls = isHw ? 'b-hw' : (isPdf ? 'b-mod' : 'b-ex');
+      const bCls = isHw ? 'b-hw' : (isPdf ? 'b-pdf' : 'b-ex');
       const bTxt = isHw ? '作业必背' : (isPdf ? '考纲拓展' : '重点补充');
       return `<div class="card" data-eid="${e.id}">
         <div class="meta">
@@ -450,17 +754,17 @@ textarea.ta { width: 100%; min-height: 62px; margin-top: 7px; padding: 7px 9px; 
         </div>
         <div class="q-title">${esc(e.title)}</div>
         <div class="e-actions">
-          <button class="btn js-kw">🔑 关键词</button>
-          <button class="btn btn-primary js-ans">📖 看答案</button>
+          <button class="btn js-kw">${icon('i-key')}关键词</button>
+          <button class="btn btn-primary js-ans">${icon('i-book')}看答案</button>
           <div class="spacer"></div>
-          <button class="btn ${st === 'done' ? 'btn-ok' : ''} js-done">${st === 'done' ? '✓ 已会' : '会了'}</button>
-          <button class="btn ${st === 'fuzzy' ? 'btn-warn' : ''} js-fuzzy">↻ 再背</button>
+          <button class="btn ${st === 'done' ? 'btn-ok' : ''} js-done">${st === 'done' ? `${icon('i-check')}已会` : '会了'}</button>
+          <button class="btn ${st === 'fuzzy' ? 'btn-warn' : ''} js-fuzzy">${icon('i-rotate')}再背</button>
         </div>
         <div class="kw-box">
           <div>${e.keywords.map(k => `<span class="kw-chip">${esc(k)}</span>`).join('')}</div>
-          <div style="margin-top:4px;font-size:12.8px;"><b>逻辑链：</b>${esc(e.outline)}</div>
+          <div style="margin-top:6px;font-size:13px;color:var(--ink-2);"><b>逻辑链：</b>${esc(e.outline)}</div>
         </div>
-        <div class="ans-box"><ol>${e.answer_points.map(p => `<li>${esc(p)}</li>`).join('')}</ol></div>
+        <div class="ans-box"><ol>${e.answer_points.map(p => `<li>${fmtPt(p)}</li>`).join('')}</ol></div>
       </div>`;
     }).join('');
   }
@@ -477,13 +781,12 @@ textarea.ta { width: 100%; min-height: 62px; margin-top: 7px; padding: 7px 9px; 
     if (e.target.closest('.js-kw')) card.querySelector('.kw-box').classList.toggle('show');
     else if (e.target.closest('.js-ans')) {
       const open = card.querySelector('.ans-box').classList.toggle('show');
-      e.target.closest('.js-ans').textContent = open ? '收起' : '📖 看答案';
+      e.target.closest('.js-ans').innerHTML = open ? '收起答案' : `${icon('i-book')}看答案`;
     } else if (e.target.closest('.js-done')) {
       S.eState[id] = S.eState[id] === 'done' ? 'todo' : 'done';
       save(); stats(); drawEssay();
     } else if (e.target.closest('.js-fuzzy')) {
-      S.eState[id] = 'fuzzy';
-      save(); stats(); drawEssay();
+      S.eState[id] = 'fuzzy'; save(); stats(); drawEssay();
     }
   });
 
@@ -512,11 +815,11 @@ textarea.ta { width: 100%; min-height: 62px; margin-top: 7px; padding: 7px 9px; 
     document.getElementById('exSubmit').style.display = '';
     document.getElementById('exRes').style.display = 'none';
 
-    const out = ['<div class="ex-sec">一、单选（5题 × 1分 = 5分）</div>'];
+    const out = ['<div class="ex-sec">一、单选（5 题 × 1 分 = 5 分）</div>'];
     mcqs.forEach((q, i) => {
-      out.push(`<div class="card" id="xm-${i}"><div class="q-title">${i + 1}. ${esc(q.question)}</div>${q.options.map((o, oi) => `<label style="display:block;padding:5px 9px;margin:3px 0;background:var(--alt);border-radius:6px;cursor:pointer;"><input type="radio" name="xm${i}" value="${oi}" /> <b>${L[oi]}.</b> ${esc(o)}</label>`).join('')}<div class="js-fb" style="margin-top:6px;font-size:13px;"></div></div>`);
+      out.push(`<div class="card" id="xm-${i}"><div class="q-title">${i + 1}. ${esc(q.question)}</div>${q.options.map((o, oi) => `<label class="ex-opt"><input type="radio" name="xm${i}" value="${oi}" /><span><b>${L[oi]}.</b> ${esc(o)}</span></label>`).join('')}<div class="js-fb" style="margin-top:8px;font-size:13.5px;"></div></div>`);
     });
-    out.push(`<div class="ex-sec">二、填空（${bc}空 × 0.5分 = ${(bc * 0.5).toFixed(1)}分）</div>`);
+    out.push(`<div class="ex-sec">二、填空（${bc} 空 × 0.5 分 = ${(bc * 0.5).toFixed(1)} 分）</div>`);
     let gi = 0;
     blanks.forEach((b, i) => {
       const line = parseB(b.text).parts.map(pt => {
@@ -530,18 +833,18 @@ textarea.ta { width: 100%; min-height: 62px; margin-top: 7px; padding: 7px 9px; 
     const dumpSub = (arr, maxP, label) => {
       out.push(`<div class="ex-sec">${label}</div>`);
       arr.forEach((e, i) => {
-        out.push(`<div class="card"><div class="q-title">${i + 1}. ${esc(e.title)} <span style="color:var(--muted);font-size:12px;">(${maxP}分)</span></div><textarea class="ta" placeholder="默写要点..."></textarea><div class="ans-box js-xe"><div style="margin-bottom:4px;"><b>关键词：</b>${e.keywords.join(' / ')}</div><ol>${e.answer_points.map(p => `<li>${esc(p)}</li>`).join('')}</ol><div style="margin-top:8px;display:flex;gap:10px;align-items:center;font-size:13px;">自评：<input type="range" min="0" max="${maxP}" value="0" class="js-sr" data-max="${maxP}" /> <b class="js-sv">0 / ${maxP}</b></div></div></div>`);
+        out.push(`<div class="card"><div class="q-title">${i + 1}. ${esc(e.title)} <span style="color:var(--ink-3);font-size:12.5px;font-weight:500;">（${maxP} 分）</span></div><textarea class="ta" placeholder="在此默写答题要点..."></textarea><div class="ans-box js-xe"><div style="margin-bottom:6px;">${e.keywords.map(k => `<span class="kw-chip">${esc(k)}</span>`).join('')}</div><ol>${e.answer_points.map(p => `<li>${fmtPt(p)}</li>`).join('')}</ol><div style="margin-top:10px;display:flex;gap:10px;align-items:center;font-size:13.5px;font-variant-numeric:tabular-nums;"><span>主观自评：</span><input type="range" min="0" max="${maxP}" value="0" class="js-sr" data-max="${maxP}" /> <b class="js-sv">0 / ${maxP}</b></div></div></div>`);
       });
     };
-    dumpSub(shorts, 7, '三、简答（5题 × 7分 = 35分）');
-    dumpSub(longs, 20, '四、论述（2题 × 20分 = 40分）');
+    dumpSub(shorts, 7, '三、简答（5 题 × 7 分 = 35 分）');
+    dumpSub(longs, 20, '四、论述（2 题 × 20 分 = 40 分）');
     document.getElementById('exBody').innerHTML = out.join('');
   }
   function refreshScore() {
     let sub = 0; document.querySelectorAll('#exBody .js-sr').forEach(r => sub += +r.value);
     const box = document.getElementById('exRes');
     box.style.display = 'block';
-    box.innerHTML = `<div class="score-banner"><span class="big">${(lastM + lastB + sub).toFixed(1)} / 100 分</span>　单选 <b>${lastM}/5</b> + 填空 <b>${lastB.toFixed(1)}/${(exam.bc * 0.5).toFixed(1)}</b> + 主观自评 <b>${sub}/75</b></div>`;
+    box.innerHTML = `<div class="score-banner"><span class="big">${(lastM + lastB + sub).toFixed(1)} / 100 分</span><span>单选 <b>${lastM}/5</b> · 填空 <b>${lastB.toFixed(1)}/${(exam.bc * 0.5).toFixed(1)}</b> · 主观自评 <b>${sub}/75</b></span></div>`;
   }
   document.getElementById('exGen').addEventListener('click', genExam);
   document.getElementById('exSubmit').addEventListener('click', () => {
@@ -549,13 +852,13 @@ textarea.ta { width: 100%; min-height: 62px; margin-top: 7px; padding: 7px 9px; 
     exam.mcqs.forEach((q, i) => {
       const s = document.querySelector(`input[name="xm${i}"]:checked`);
       const fb = document.querySelector(`#xm-${i} .js-fb`);
-      if (s && +s.value === q.answer) { lastM++; fb.innerHTML = `<b style="color:var(--ok);">✓ +1分</b>｜${esc(q.explanation)}`; }
-      else fb.innerHTML = `<b style="color:var(--err);">✗ 答案 ${L[q.answer]}</b>｜${esc(q.explanation)}`;
+      if (s && +s.value === q.answer) { lastM++; fb.innerHTML = `<b style="color:var(--ok);">正确（+1分）</b>　${esc(q.explanation)}`; }
+      else fb.innerHTML = `<b style="color:var(--err);">答案：${L[q.answer]}</b>　${esc(q.explanation)}`;
     });
     document.querySelectorAll('#exBody .js-xb').forEach(inp => {
       const h = document.querySelector(`#exBody .js-xh[data-i="${inp.dataset.i}"]`);
       inp.classList.remove('ok', 'bad');
-      if (matchBlank(inp.value, inp.dataset.ans)) { lastB += 0.5; inp.classList.add('ok'); if (h) { h.className = 'b-hint js-xh'; h.textContent = '✓'; } }
+      if (matchBlank(inp.value, inp.dataset.ans)) { lastB += 0.5; inp.classList.add('ok'); if (h) { h.className = 'b-hint js-xh'; h.textContent = '正确'; } }
       else { inp.classList.add('bad'); if (h) { h.className = 'b-hint bad js-xh'; h.textContent = inp.dataset.ans; } }
     });
     document.querySelectorAll('#exBody .js-xe').forEach(el => el.classList.add('show'));
